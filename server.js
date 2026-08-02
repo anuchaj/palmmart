@@ -5,16 +5,41 @@ const app = express();
 const PORT = process.env.PORT || 3000;
 
 // Middleware
-app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
+app.use(express.json());
 app.use(express.static("public"));
 
-// Home Route
+// EJS Configuration
+app.set("view engine", "ejs");
+
+// Routes
+
 app.get("/", (req, res) => {
-    res.send("<h1>Welcome to PalmMart</h1><p>The server is running successfully!</p>");
+    res.render("index", {
+        title: "Home"
+    });
 });
+
+app.get("/products", (req, res) => {
+    res.render("products", {
+        title: "Products"
+    });
+});
+
+app.get("/about", (req, res) => {
+    res.render("about", {
+        title: "About Us"
+    });
+});
+
+app.get("/contact", (req, res) => {
+    res.render("contact", {
+        title: "Contact"
+    });
+});
+
 
 // Start Server
 app.listen(PORT, () => {
-    console.log(`PalmMart server running on http://localhost:${PORT}`);
+    console.log(`PalmMart running at http://localhost:${PORT}`);
 });
