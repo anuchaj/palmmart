@@ -1,0 +1,19 @@
+<%- include("partials/header") %>
+<%- include("partials/navbar") %>
+
+<main class="container product-details">
+
+    <img src="<%= product.image %>" alt="<%= product.name %>" class="detail-image">
+
+    <div class="detail-content">
+        <h1><%= product.name %></h1>
+        <p class="price">₦<%= product.price.toLocaleString() %></p>
+        <p><strong>Category:</strong> <%= product.category %></p>
+        <p><strong>Available:</strong> <%= product.quantity %></p>
+        <p><%= product.description %></p>
+        <a href="/products" class="btn">Back to Products</a>
+    </div>
+
+</main>
+
+<%- include("partials/footer") %>

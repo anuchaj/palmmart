@@ -1,5 +1,4 @@
 <%- include("partials/header") %>
-
 <%- include("partials/navbar") %>
 
 <main class="container">
@@ -8,11 +7,15 @@
 
     <div class="product-grid">
         <% products.forEach(product => { %>
-            <div class="product-card">
+            <article class="product-card">
+                <a href="/products/<%= product._id %>">
+                    <img src="<%= product.image %>" alt="<%= product.name %>" class="product-image">
+                </a>
                 <h2><%= product.name %></h2>
                 <p><%= product.description %></p>
-                <p>₦<%= product.price.toLocaleString() %></p>
-            </div>
+                <p class="price">₦<%= product.price.toLocaleString() %></p>
+                <a href="/products/<%= product._id %>" class="btn">View Details</a>
+            </article>
         <% }) %>
     </div>
 

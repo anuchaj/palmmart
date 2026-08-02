@@ -5,72 +5,49 @@
 
 <main>
     <section class="hero">
+        <div class="container hero-content">
+            <div class="hero-text">
+                <h1>Fresh Palm Oil Delivered With Quality You Can Trust</h1>
+                <p>
+                    PalmMart provides premium palm oil and agricultural
+                    products directly from trusted local suppliers.
+                </p>
 
-        <div class="container">
+                <a href="/products" class="btn">
+                    Shop Now
+                </a>
+            </div>
 
-            <h1>
-                Fresh Palm Oil Delivered With Quality You Can Trust
-            </h1>
-
-            <p>
-                PalmMart provides premium palm oil and agricultural
-                products directly from trusted local suppliers.
-            </p>
-
-
-            <a href="/products" class="btn">
-                Shop Now
-            </a>
-
+            <div class="hero-image">
+                <img src="/images/hero.webp" alt="PalmMart Hero Image">
+            </div>
         </div>
-
     </section>
 
-    <section class="features container">
+    <section class="featured container">
 
-        <h2>
-            Why Choose PalmMart?
-        </h2>
+        <h2>Featured Products</h2>
 
-        <div class="feature-grid">
+        <div class="product-grid">
 
-            <article>
+            <% featuredProducts.forEach(product => { %>
 
-                <h3>
-                    Premium Quality
-                </h3>
+                <article class="product-card">
 
-                <p>
-                    Carefully selected agricultural products.
-                </p>
+                    <img src="<%= product.image %>" alt="<%= product.name %>" class="product-image">
 
-            </article>
+                    <h3><%= product.name %></h3>
 
-            <article>
+                    <p class="price">₦<%= product.price.toLocaleString() %></p>
 
-                <h3>
-                    Affordable Prices
-                </h3>
+                    <a href="/products/<%= product._id %>" class="btn">View Details</a>
 
-                <p>
-                    Quality products at competitive prices.
-                </p>
+                </article>
 
-            </article>
-
-            <article>
-
-                <h3>
-                    Reliable Delivery
-                </h3>
-
-                <p>
-                    Fast and dependable customer service.
-                </p>
-
-            </article>
+            <% }) %>
 
         </div>
+
     </section>
 </main>
 
