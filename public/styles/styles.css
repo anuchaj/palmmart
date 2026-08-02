@@ -2,13 +2,11 @@
     box-sizing: border-box;
 }
 
-
 body {
     margin: 0;
     font-family: Arial, sans-serif;
     color: #333;
 }
-
 
 .container {
     width: 90%;
@@ -16,72 +14,47 @@ body {
     margin: auto;
 }
 
-
 /* Header */
-
 .site-header {
-
     background: #2e7d32;
     padding: 1rem 0;
-
 }
 
-
 .logo {
-
     color: white;
     text-decoration: none;
     font-size: 1.8rem;
     font-weight: bold;
-
 }
 
-
 .site-header .container {
-
     display: flex;
     justify-content: space-between;
     align-items: center;
-
 }
-
 
 nav {
-
     display: flex;
     gap: 1rem;
-
 }
-
 
 nav a {
-
     color:white;
     text-decoration:none;
-
 }
-
 
 .menu-toggle {
-
     display:none;
-
 }
 
-
 /* Hero */
-
 .hero {
-
     padding:5rem 0;
     text-align:center;
     background:#f4f4f4;
-
 }
 
-
 .btn {
-
     display:inline-block;
     background:#e67e22;
     color:white;
@@ -90,86 +63,58 @@ nav a {
     border:none;
 }
 
-
-
 /* Features */
-
 .feature-grid {
-
     display:grid;
     grid-template-columns:repeat(3,1fr);
     gap:1rem;
-
 }
-
 
 .product-grid {
-
     display:grid;
     grid-template-columns:repeat(3,1fr);
     gap:1rem;
-
 }
-
 
 .product-card {
-
     padding:1rem;
     border:1px solid #ddd;
-
 }
 
-
 /* Footer */
-
 .site-footer {
-
     margin-top:3rem;
     background:#222;
     color:white;
     text-align:center;
     padding:1rem;
-
 }
-
 
 /* Mobile */
-
 @media(max-width:700px){
+    nav {
+        display:none;
+        flex-direction:column;
+    }
 
+    nav.show {
 
-nav {
+        display:flex;
 
-    display:none;
-    flex-direction:column;
+    }
 
-}
+    .menu-toggle {
+        display:block;
+        background:none;
+        color:white;
+        border:none;
+        font-size:1.5rem;
+    }
 
+    .feature-grid,
+    .product-grid {
 
-nav.show {
+        grid-template-columns:1fr;
 
-    display:flex;
-
-}
-
-
-.menu-toggle {
-
-    display:block;
-    background:none;
-    color:white;
-    border:none;
-    font-size:1.5rem;
-
-}
-
-
-.feature-grid,
-.product-grid {
-
-    grid-template-columns:1fr;
-
-}
-
-
+    }
 }

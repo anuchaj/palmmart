@@ -1,6 +1,9 @@
 const express = require("express");
 require("dotenv").config();
 
+const connectDB = require("./config/database");
+const productRoutes = require("./routes/productRoutes");
+
 const app = express();
 const PORT = process.env.PORT || 3000;
 
@@ -20,11 +23,7 @@ app.get("/", (req, res) => {
     });
 });
 
-app.get("/products", (req, res) => {
-    res.render("products", {
-        title: "Products"
-    });
-});
+app.use("/products", productRoutes);
 
 app.get("/about", (req, res) => {
     res.render("about", {
@@ -39,7 +38,14 @@ app.get("/contact", (req, res) => {
 });
 
 
-// Start Server
-app.listen(PORT, () => {
-    console.log(`PalmMart running at http://localhost:${PORT}`);
-});
+const startServer = async () => {
+
+    // Connect to MongoDB
+    await connectDB();
+
+    app.listen(PORT, () => {
+        console.log(`PalmMart running at http://localhost:${PORT}`);
+    });
+};
+
+startServer();
