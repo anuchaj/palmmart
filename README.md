@@ -6,7 +6,7 @@ The application demonstrates the core concepts of modern web application develop
 
 My purpose for writing this software was to gain practical experience building a full-stack web application that connects a frontend user interface with a backend server and cloud database while following industry-standard project organization and development practices.
 
-[Software Demo Video](Link on teams)
+[Software Demo Video](https://byupathway.zoom.us/rec/share/W1yM78swgHsTSXwOe3lIwxMQFtsP4gQwxqA3Mg33fhH_x96Az_rAaJ7uu1C-TJWS.DkyuOF08wRZha30o)
 
 # Development Environment
 

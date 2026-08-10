@@ -1,5 +1,6 @@
 const Product = require("../models/Product");
 
+// Retrieves all products from MongoDB and displays the products page.
 const getProducts = async (req, res) => {
     try {
         const products = await Product.find().sort({
@@ -19,6 +20,7 @@ const getProducts = async (req, res) => {
     }
 };
 
+// Retrieves one product by ID and displays its details page.
 const getProductDetails = async (req, res) => {
     try {
         const product = await Product.findById(req.params.id);

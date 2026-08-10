@@ -50,6 +50,7 @@ const products = [
     }
 ];
 
+// Clears the products collection and inserts the sample PalmMart products.
 const seedDatabase = async () => {
     try {
 

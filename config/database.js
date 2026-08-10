@@ -1,5 +1,6 @@
 const mongoose = require("mongoose");
 
+// Connects PalmMart to the MongoDB Atlas database.
 const connectDB = async () => {
     try {
         await mongoose.connect(process.env.MONGODB_URI, {

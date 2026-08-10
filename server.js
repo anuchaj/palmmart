@@ -24,7 +24,7 @@ app.use("/products", productRoutes);
 app.use("/admin", adminRoutes);
 
 
-//Start server
+// Connects to MongoDB before starting the PalmMart web server.
 const startServer = async () => {
 
     // Connect to MongoDB
