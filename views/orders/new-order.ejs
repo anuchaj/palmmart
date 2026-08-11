@@ -1,0 +1,33 @@
+<%- include("../partials/header") %>
+<%- include("../partials/navbar") %>
+
+<main class="container form-page">
+    <h1>Place an Order</h1>
+    <p>Complete the form below to order from PalmMart.</p>
+
+    <form action="/orders" method="POST" class="product-form">
+        <label for="customerName">Full Name</label>
+        <input type="text" id="customerName" name="customerName" required>
+
+        <label for="email">Email Address</label>
+        <input type="email" id="email" name="email" required>
+
+        <label for="phone">Phone Number</label>
+        <input type="tel" id="phone" name="phone" required>
+
+        <label for="productId">Product</label>
+        <select id="productId" name="productId" required>
+            <option value="">Select a product</option>
+            <% products.forEach(product => { %>
+                <option value="<%= product._id %>"><%= product.name %> - ₦<%= product.price.toLocaleString() %></option>
+            <% }) %>
+        </select>
+
+        <label for="quantity">Quantity</label>
+        <input type="number" id="quantity" name="quantity" min="1" value="1" required>
+
+        <button type="submit" class="btn">Submit Order</button>
+    </form>
+</main>
+
+<%- include("../partials/footer") %>

@@ -1,0 +1,35 @@
+<%- include("../partials/header") %>
+<%- include("../partials/navbar") %>
+
+<main class="container admin-page">
+    <div class="admin-heading">
+        <div>
+            <h1>Manage Products</h1>
+            <p>Add, edit, or remove PalmMart products.</p>
+        </div>
+        <a href="/admin/products/new" class="btn">Add Product</a>
+        <a href="/admin/orders" class="btn">Orders</a>
+        <a href="/admin/logout" class="btn secondary-btn">Logout</a>
+    </div>
+
+    <div class="admin-product-list">
+        <% products.forEach(product => { %>
+            <article class="admin-product">
+                <img src="<%= product.image %>" alt="<%= product.name %>">
+                <div>
+                    <h2><%= product.name %></h2>
+                    <p>₦<%= product.price.toLocaleString() %> | Stock: <%= product.quantity %></p>
+                    <p><%= product.category %></p>
+                </div>
+                <div class="admin-actions">
+                    <a href="/admin/products/<%= product._id %>/edit" class="btn">Edit</a>
+                    <form action="/admin/products/<%= product._id %>/delete" method="POST">
+                        <button type="submit" class="btn delete-btn">Delete</button>
+                    </form>
+                </div>
+            </article>
+        <% }) %>
+    </div>
+</main>
+
+<%- include("../partials/footer") %>

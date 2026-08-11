@@ -1,0 +1,36 @@
+<%- include("../partials/header") %>
+<%- include("../partials/navbar") %>
+
+<main class="container form-page">
+    <h1><%= title %></h1>
+
+    <form action="<%= formAction %>" method="POST" class="product-form">
+        <label for="name">Product Name</label>
+        <input type="text" id="name" name="name" value="<%= product ? product.name : "" %>" required>
+
+        <label for="description">Description</label>
+        <textarea id="description" name="description" required><%= product ? product.description : "" %></textarea>
+
+        <label for="category">Category</label>
+        <input type="text" id="category" name="category" value="<%= product ? product.category : "" %>" required>
+
+        <label for="price">Price</label>
+        <input type="number" id="price" name="price" min="0" value="<%= product ? product.price : "" %>" required>
+
+        <label for="quantity">Quantity</label>
+        <input type="number" id="quantity" name="quantity" min="0" value="<%= product ? product.quantity : "" %>" required>
+
+        <label for="image">Image Path</label>
+        <input type="text" id="image" name="image" value="<%= product ? product.image : "" %>" placeholder="/images/products/product.jpg" required>
+
+        <label class="checkbox-label">
+            <input type="checkbox" name="featured" <%= product && product.featured ? "checked" : "" %>>
+            Featured Product
+        </label>
+
+        <button type="submit" class="btn">Save Product</button>
+        <a href="/admin/products" class="btn secondary-btn">Cancel</a>
+    </form>
+</main>
+
+<%- include("../partials/footer") %>

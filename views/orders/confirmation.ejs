@@ -1,0 +1,19 @@
+<%- include("../partials/header") %>
+<%- include("../partials/navbar") %>
+
+<main class="container confirmation-page">
+    <h1>Order Submitted</h1>
+    <p>Thank you, <%= order.customerName %>. Your order has been received.</p>
+
+    <div class="order-summary">
+        <p><strong>Order ID:</strong> <%= order._id %></p>
+        <p><strong>Email:</strong> <%= order.email %></p>
+        <p><strong>Phone:</strong> <%= order.phone %></p>
+        <p><strong>Total:</strong> ₦<%= order.total.toLocaleString() %></p>
+        <p><strong>Status:</strong> <%= order.status %></p>
+    </div>
+
+    <a href="/products" class="btn">Continue Shopping</a>
+</main>
+
+<%- include("../partials/footer") %>
