@@ -8,7 +8,7 @@ Administrators can access the administrator login page and authenticate using th
 
 My purpose for developing PalmMart is to gain practical experience building a full-stack application that uses a cloud database to store and manage real application data. The project helped me understand how a Node.js and Express.js application communicates with MongoDB Atlas, how Mongoose models and relationships work, and how authentication can be used to protect database operations.
 
-# Software Demo Video [Pasted on Teams]
+# Software Demo Video [https://byupathway.zoom.us/rec/share/UXhS46wWtBukf5wdqs9UouPK48-qAbB6n6OhWxKhSxOPLzq_hhJr9X-ni4TLAgbb.9AUVS7A9LuzQt5EL?startTime=1786578053000]
 
 # Cloud Database
 
